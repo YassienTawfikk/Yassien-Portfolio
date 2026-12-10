@@ -17,17 +17,18 @@ TEMPLATE_DIR = os.path.join(PROJECT_ROOT, 'theme', 'templates')
 OUTPUT_DIR = os.path.join(PROJECT_ROOT, 'public')
 STATIC_DIR = os.path.join(PROJECT_ROOT, 'theme', 'static')
 
-# Pages to render: (template, output_filename)
-PAGES = [
-    ('home.html', 'index.html'),
-    ('projects.html', 'projects.html'),
-    ('about.html', 'about.html'),
-    ('credentials.html', 'credentials.html'),
-    ('skills.html', 'skills.html'),
-    ('education.html', 'education.html'),
-    ('society.html', 'society.html'),
-    ('contact.html', 'contact.html'),
-    ('graduation_project.html', 'projects/graduation-project/index.html'),
+# Main pages in navigation and footer order: (template, URL, label)
+MAIN_PAGES = [
+    ('home.html', '/', 'Home'),
+    ('research.html', '/research.html', 'Research'),
+    ('publications.html', '/publications.html', 'Publications'),
+    ('projects.html', '/projects.html', 'Projects'),
+    ('credentials.html', '/credentials.html', 'Credentials'),
+    ('skills.html', '/skills.html', 'Skills'),
+    ('about.html', '/about.html', 'About'),
+    ('education.html', '/education.html', 'Education'),
+    ('society.html', '/society.html', 'Society'),
+    ('contact.html', '/contact.html', 'Contact'),
 ]
 
 
@@ -50,16 +51,28 @@ def setup_output():
 def render_pages(site_data):
     """Render all Jinja2 templates with site data."""
     env = Environment(loader=FileSystemLoader(TEMPLATE_DIR))
+    navigation = [(url, label) for _, url, label in MAIN_PAGES]
 
-    for template_name, output_name in PAGES:
+    def render(template_name, output_name, nav_path, nav_current='page', next_page=None):
         template = env.get_template(template_name)
-        html = template.render(**site_data)
+        html = template.render(
+            **site_data, navigation=navigation, nav_path=nav_path,
+            nav_current=nav_current, next_page=next_page
+        )
         
         output_path = os.path.join(OUTPUT_DIR, output_name)
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
         
-        with open(output_path, 'w') as f:
+        with open(output_path, 'w', encoding='utf-8') as f:
             f.write(html)
+
+    for index, (template_name, url, _) in enumerate(MAIN_PAGES):
+        output_name = url.lstrip('/') or 'index.html'
+        next_page = navigation[(index + 1) % len(navigation)]
+        render(template_name, output_name, url, next_page=next_page)
+
+    render('graduation_project.html', 'projects/graduation-project/index.html',
+           '/research.html', nav_current='location')
 
 
 def build():
@@ -71,6 +84,11 @@ def build():
 
     # 2. Process projects into template-ready context
     site_data = process_projects(site_data)
+    site_data['papers'] = {
+        paper['id']: paper
+        for section in site_data['publications']['sections']
+        for paper in section['entries']
+    }
 
     # 3. Copy static assets
     setup_output()

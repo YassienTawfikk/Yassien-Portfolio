@@ -1,0 +1,57 @@
+.publications-page {
+    width: min(100% - 2.5rem, 71rem);
+}
+
+.publications-page .research-header {
+    margin-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+
+.citation {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas: "cover details";
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    padding-block: clamp(1rem, 3vw, 2rem);
+    scroll-margin-top: 1.5rem;
+}
+
+.citation + .citation {
+    margin-top: clamp(1.5rem, 3vw, 3rem);
+}
+
+.citation-details {
+    grid-area: details;
+    min-width: 0;
+}
+
+.citation-details h2 {
+    max-width: 36ch;
+    font-size: clamp(1.3rem, 2.8vw, 2rem);
+    line-height: 1.3;
+    margin-block: 0.4rem 0.75rem;
+    text-wrap: pretty;
+}
+
+.citation-authors {
+    color: var(--white-color);
+}
+
+.citation-cover {
+    grid-area: cover;
+    display: block;
+}
+
+.citation-cover img {
+    box-shadow: 0 3px 12px rgb(0 0 0 / 32%);
+}
+
+@media (max-width: 760px) {
+    .citation {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "details"
+            "cover";
+        gap: 1rem;
+    }
+}

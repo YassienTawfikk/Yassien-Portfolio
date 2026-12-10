@@ -1,0 +1,115 @@
+{
+  "intro": "I study how medical imaging models can identify subtle structures and lesions, and how reliably they work across scanners, hospitals, and limited datasets.",
+  "studies": [
+    {
+      "id": "escape-na1",
+      "name": "ESCAPE-NA1",
+      "title": "Haemorrhagic transformation after ischaemic stroke",
+      "summary": "As first author, I helped benchmark five architectures on CT and MRI from 344 trial patients across 44 hospitals and assess performance at hospitals held out from training.",
+      "figure": {
+        "file": "escape-na1-ct-mri.webp",
+        "width": 1296,
+        "height": 640,
+        "alt": "Follow-up CT on the left and gradient-echo MRI on the right, with red outlines in the magnified insets",
+        "caption": "Figure 1 shows CT and MRI from two different trial patients. Bleeding is bright on CT and dark on this MRI sequence. The red inset outlines are manual references."
+      },
+      "paper": "escape-na1",
+      "progress": "In patient-level cross-validation, the residual-encoder nnU-Net raised mean Dice from 0.666 to 0.693. Both models missed about 80% of haemorrhagic components smaller than 0.1 mL."
+    },
+    {
+      "id": "nnu-fcd",
+      "name": "nnU-FCD",
+      "title": "Focal cortical dysplasia segmentation on FLAIR MRI",
+      "summary": "As an equal-contributing co-first author, I helped benchmark nnU-Net on the standard Bonn FCD II split. We tested whether sampling rare lesion features more often and using stronger augmentation improved segmentation.",
+      "figure": {
+        "file": "nnu-fcd-ablation.webp",
+        "width": 1334,
+        "height": 1108,
+        "alt": "Three rows show the same FLAIR slice and manual annotation, next to the prediction and mask overlap from each training setup",
+        "caption": "Figure 2 compares the baseline, oversampling, and oversampling with stronger augmentation on one FLAIR slice. The bottom row shows the largest overlap for this example. Blue is the manual mask, red is the prediction, and green is the overlap."
+      },
+      "paper": "nnu-fcd",
+      "links": [
+        {
+          "label": "Bonn FCD II dataset",
+          "url": "https://openneuro.org/datasets/ds004199"
+        }
+      ],
+      "progress": "In the held-out comparison, the best Dice score rose from 0.168 for the baseline to 0.256 with both changes. Mean Dice for the proposed method was 0.224 across the 28 test volumes.",
+      "show_defence": true
+    },
+    {
+      "id": "synthfcd",
+      "name": "SynthFCD",
+      "title": "Synthetic training data for FCD II segmentation",
+      "status": "Research in progress",
+      "summary": "Can synthetic lesions reduce dependence on scarce expert annotations and improve segmentation across scanners? As part of my Cairo University graduation research, I worked on custom lesion synthesis and 3D domain-randomised training for type II focal cortical dysplasia on FLAIR MRI.",
+      "figure": {
+        "file": "synthfcd-label-map.webp",
+        "width": 1088,
+        "height": 1114,
+        "alt": "Sagittal anatomical label map with distinct regions for brain tissues and a white lesion mask",
+        "caption": "Fused anatomical label map from slide 36 of the graduation defence. The SynthSeg anatomy is fused with the lesion mask in white to form an input to the SynthFCD pipeline."
+      },
+      "progress": "In preliminary tests on the 28 held-out Bonn scans, synthetic-only training transferred to healthy brain anatomy but yielded a mean lesion Dice of 0.091. Fine-tuning on real MRI improved lesion overlap, and the supervised model still performed better.",
+      "source_code": "https://github.com/YassienTawfikk/SynthFCD",
+      "show_defence": true
+    },
+    {
+      "id": "scus",
+      "name": "ScUS",
+      "title": "Synthetic neonatal cranial ultrasound",
+      "status": "Research in progress",
+      "summary": "At AI²Lab, I am exploring physics-informed simulation of neonatal cranial ultrasound to train models to segment the cerebellum. The study addresses limited annotations and variability in ultrasound images.",
+      "planned": "Validation against paired MRI is planned."
+    }
+  ],
+  "defence": {
+    "title": "Graduation defence",
+    "subtitle": "Automated Lesion Segmentation for Advanced Pre-Surgical Evaluation in Epilepsy",
+    "context": "Cairo University · July 2026",
+    "video": "https://www.youtube.com/watch?v=r8zxcXHgXfw",
+    "embed": "https://www.youtube-nocookie.com/embed/r8zxcXHgXfw?rel=0&autoplay=1",
+    "poster": "https://img.youtube.com/vi/r8zxcXHgXfw/hqdefault.jpg",
+    "links": [
+      {
+        "label": "Defence slide deck (PDF)",
+        "url": "https://github.com/YassienTawfikk/Epilepsy-Lesion-Segmentation/blob/main/presentation/GP_Final_Defense_FCD_Segmentation.pdf"
+      },
+      {
+        "label": "Graduation project repository",
+        "url": "https://github.com/YassienTawfikk/Epilepsy-Lesion-Segmentation"
+      },
+      {
+        "label": "Bonn FCD II dataset",
+        "url": "https://openneuro.org/datasets/ds004199"
+      }
+    ],
+    "team": "Yassien Tawfik, Mazen Marwan, Mohamed Yasser, Nancy Mahmoud, Madonna Mosaad",
+    "supervisors": "Dr. Aya Khalaf (Yale), Dr. Tamer Basha (Cairo), Eng. Mahmoud Salman (Western)",
+    "modal_title": "Automated Lesion Segmentation in Epilepsy",
+    "modal_context": "Graduation Project · Cairo University · July 2026",
+    "description": "Built two deep learning pipelines for automated Focal Cortical Dysplasia (FCD Type II) lesion segmentation in 3D FLAIR MRI, supporting pre-surgical evaluation in drug-resistant epilepsy. One is a supervised nnU-Net approach that became an IEEE EMBC finalist; the other tests whether synthetic data can remove the field’s data-scarcity bottleneck.",
+    "badges": [
+      "IEEE EMBC finalist",
+      "2 pipelines",
+      "Bonn FCD II · n = 28"
+    ],
+    "pipelines": [
+      {
+        "name": "nnU-FCD",
+        "status": "IEEE EMBC finalist",
+        "poster": "/images/projects/nnu-fcd-card.webp",
+        "alt": "nnU-FCD paper and IEEE EMBC finalist recognition",
+        "code": "https://github.com/YassienTawfikk/nnU-FCD"
+      },
+      {
+        "name": "SynthFCD",
+        "status": "Research in progress",
+        "poster": "/images/projects/synthfcd-card.webp",
+        "alt": "SynthFCD poster showing the synthesis pipeline and a colour-coded label map",
+        "code": "https://github.com/YassienTawfikk/SynthFCD"
+      }
+    ]
+  }
+}

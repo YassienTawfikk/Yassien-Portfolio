@@ -4,6 +4,7 @@
 
 {% block head_css %}
 <link rel="stylesheet" href="/css/pages/education.css?v=5">
+<link rel="stylesheet" href="/css/components/graduation_modal.css">
 {% endblock %}
 
 {% block content %}
@@ -100,10 +101,8 @@
                         </div>
                     </div>
 
-                    <button class="std-button std-button-secondary w-100 justify-content-center mt-3"
-                        data-bs-toggle="modal" data-bs-target="#grad-project-modal">
-                        Graduation Project
-                    </button>
+                    <button class="std-button std-button-secondary w-100 justify-content-center mt-3" type="button"
+                            data-bs-toggle="modal" data-bs-target="#grad-project-modal">Graduation Project</button>
                 </div>
 
             </div>
@@ -122,7 +121,7 @@
     </div>
 </div>
 
-{% with label="Society", url="/society.html", style="margin-top: 0" %}
+{% with style="margin-top: 0" %}
 {% include "components/footer_nav.html" %}
 {% endwith %}
 

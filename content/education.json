@@ -10,11 +10,6 @@
         "gpa": "3.4",
         "status": "Graduated",
         "specialization": "Specialized in AI & Medical Imaging",
-        "graduation_project": {
-            "title": "Automated Lesion Segmentation for Advanced Pre-Surgical Evaluation in Epilepsy",
-            "description": "Built two deep learning models — a synthetic data-trained 3D UNet and nnU-Net — for automated FCD II lesion segmentation in FLAIR MRI, supporting pre-surgical evaluation in drug-resistant epilepsy.",
-            "tag": "Defense · July 2026"
-        },
         "key_courses": {
             "biomedical_clinical": [
                 "DSP",

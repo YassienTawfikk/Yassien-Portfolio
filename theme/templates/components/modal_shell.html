@@ -1,9 +1,18 @@
-<div class="modal fade" id="grad-project-modal" tabindex="-1" role="dialog" aria-modal="true"
-    aria-labelledby="grad-project-modal-label" aria-hidden="true" data-bs-backdrop="true" data-bs-keyboard="true">
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document"
-        style="max-width: 860px; width: 95%;">
-        <div class="modal-content shadow-lg border-0" id="grad-project-modal-label">
-            {% include "components/graduation_project_content.html" %}
+{% set defence = research.defence %}
+<div class="modal fade" id="grad-project-modal" tabindex="-1"
+     aria-labelledby="grad-project-modal-label" aria-describedby="grad-project-modal-context" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable gp-modal-dialog">
+        <div class="modal-content shadow-lg">
+            <div class="modal-header grad-modal-header">
+                <div>
+                    <h2 id="grad-project-modal-label" class="head-font grad-modal-title">{{ defence.modal_title }}</h2>
+                    <p id="grad-project-modal-context" class="mb-0">{{ defence.modal_context }}</p>
+                </div>
+                <button type="button" class="btn-close" aria-label="Close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body grad-modal-body custom-scrollbar">
+                {% include "components/graduation_project_content.html" %}
+            </div>
         </div>
     </div>
 </div>

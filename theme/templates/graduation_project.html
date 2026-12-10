@@ -1,55 +1,36 @@
 {% extends "base.html" %}
 
-{% block title %}Graduation Project | Yassien Tawfik{% endblock %}
+{% block title %}{{ research.defence.title }} | {{ home.name }}{% endblock %}
 
 {% block head_css %}
-<!-- Reuse the modal CSS so the standalone page looks identical to the modal -->
-<link rel="stylesheet" href="/css/components/modals.css">
-<style>
-    body {
-        background-color: #1a1a1a;
-    }
-    .standalone-container {
-        max-width: 900px;
-        margin: 40px auto;
-        background-color: #1a1a1a;
-        color: var(--white-color);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 8px;
-        overflow: hidden;
-    }
-    
-    @media (max-width: 640px) {
-        .standalone-container {
-            margin: 0;
-            border: none;
-            border-radius: 0;
-        }
-    }
-
-    /* Hide the close button in standalone view as there's nothing to close overlay-wise */
-    #grad-modal-close-btn {
-        display: none !important;
-    }
-</style>
+<link rel="stylesheet" href="/css/pages/research.css">
+<link rel="stylesheet" href="/css/components/graduation_modal.css">
 {% endblock %}
 
 {% block content %}
-<div class="standalone-container shadow-lg">
-    {% include "components/graduation_project_content.html" %}
-</div>
+{% set defence = research.defence %}
+<main class="research-page">
+    <header class="research-header">
+        <a href="/research.html" class="research-back">← All research</a>
+        <h1><span class="unified-page-title title-left underline-80px">{{ defence.title }}</span></h1>
+        <p class="research-lead">{{ defence.subtitle }}</p>
+        <p class="research-meta">{{ defence.context }}</p>
+    </header>
 
-{% with label="Projects", url="/projects.html", style="margin-top: 40px" %}
-{% include "components/footer_nav.html" %}
-{% endwith %}
+    <div class="study-section">
+        {% include "components/graduation_project_content.html" %}
+    </div>
+
+    <section class="study-section">
+        <h2 class="head-font">Related studies</h2>
+        <ul class="list-unstyled research-actions">
+            <li><a class="std-button std-button-secondary" href="/research.html#nnu-fcd">nnU-FCD</a></li>
+            <li><a class="std-button std-button-secondary" href="/research.html#synthfcd">SynthFCD</a></li>
+        </ul>
+    </section>
+</main>
 {% endblock %}
 
 {% block scripts %}
 <script src="/js/components/graduation_modal.js"></script>
-<script>
-    // In standalone mode, we still want the video iframe logic to work
-    document.addEventListener("DOMContentLoaded", () => {
-        initGraduationVideo();
-    });
-</script>
 {% endblock %}

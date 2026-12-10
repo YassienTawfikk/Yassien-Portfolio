@@ -1,0 +1,42 @@
+{
+  "sections": [
+    {
+      "heading": "In press",
+      "entries": [
+        {
+          "id": "nnu-fcd",
+          "title": "Evaluation of nnU-Net for FCD II Lesion Segmentation in FLAIR MRI",
+          "authors": "Yassien Tawfik, Mazen Marwan, Mohamed Yasser, Nancy Mahmoud, Madonna Mosaad, Mahmoud Salman, Tamer Basha, Aya Khalaf",
+          "venue": "48th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC 2026)",
+          "status": "In press at IEEE EMBC 2026",
+          "note": "Oral presentation · Student Paper Competition finalist",
+          "cover": "/images/research/nnu-fcd-paper.webp",
+          "pdf": "/documents/nnU_FCD.pdf",
+          "preprint": "https://arxiv.org/abs/2612.15165",
+          "preprint_label": "arXiv",
+          "source_code": "https://github.com/YassienTawfikk/nnU-FCD",
+          "cover_width": 1400,
+          "cover_height": 1811
+        }
+      ]
+    },
+    {
+      "heading": "Manuscripts under review",
+      "entries": [
+        {
+          "id": "escape-na1",
+          "title": "Haemorrhagic Transformation Segmentation Under Multicentre Heterogeneity in the ESCAPE-NA1 Trial",
+          "authors": "Yassien Tawfik, Brooke Kindleman, Mariana Bento, Johanna Ospel, Roberto Souza",
+          "venue": "Submitted to Medical Imaging with Deep Learning (MIDL 2027)",
+          "status": "Under review at MIDL 2027",
+          "cover": "/images/research/escape-na1-manuscript.webp",
+          "pdf": "/documents/ESCAPE-NA1_HT_Segmentation.pdf",
+          "pdf_label": "Read paper",
+          "source_code": "https://github.com/YassienTawfikk/Escape-NA1-HT",
+          "cover_width": 1400,
+          "cover_height": 1811
+        }
+      ]
+    }
+  ]
+}

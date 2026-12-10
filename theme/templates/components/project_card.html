@@ -35,29 +35,13 @@
             {% else %}
                 {% if project.github_link %}
                 <a href="{{ project.github_link }}" target="_blank" class="std-button std-button-primary">
-                    <i class="fab fa-github"></i> Code
+                    <i class="fab fa-github" aria-hidden="true"></i> Code
                 </a>
                 {% endif %}
                 
-                {% if project.paper_link %}
-                <button class="std-button std-button-secondary paper-btn" 
-                        data-bs-toggle="modal" 
-                        data-bs-target="#paperModal"
-                        data-pdf-url="{{ project.paper_link }}"
-                        data-project-title="{{ project.title }}">
-                    <i class="fas fa-file-pdf"></i> Paper
-                </button>
-                {% endif %}
-
-                {% if project.arxiv_link %}
-                <a href="{{ project.arxiv_link }}" target="_blank" rel="noopener noreferrer" class="std-button std-button-secondary">
-                    <i class="fas fa-book-open"></i> arXiv
-                </a>
-                {% endif %}
-
                 {% if project.live_demo %}
                 <a href="{{ project.live_demo }}" target="_blank" class="std-button std-button-secondary">
-                    <i class="fas fa-play"></i> Live Demo
+                    <i class="fas fa-play" aria-hidden="true"></i> Live Demo
                 </a>
                 {% endif %}
                 
@@ -65,7 +49,7 @@
                 <button class="std-button std-button-secondary video-btn" 
                         data-video-url="{{ project.video_demo }}"
                         data-project-title="{{ project.title }}">
-                    <i class="fas fa-video"></i> Video Demo
+                    <i class="fas fa-video" aria-hidden="true"></i> Video Demo
                 </button>
                 {% endif %}
             {% endif %}

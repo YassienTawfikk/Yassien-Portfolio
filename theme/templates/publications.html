@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Publications | {{ home.name }}{% endblock %}
+
+{% block head_css %}
+<link rel="stylesheet" href="/css/pages/research.css">
+<link rel="stylesheet" href="/css/pages/publications.css">
+{% endblock %}
+
+{% block content %}
+<main class="research-page publications-page">
+    <header class="research-header">
+        <h1><span class="unified-page-title title-left underline-80px">Publications</span></h1>
+    </header>
+
+    {% for section in publications.sections %}
+        {% for paper in section.entries %}
+        <article class="citation" id="{{ paper.id }}" aria-labelledby="title-{{ paper.id }}">
+            <div class="citation-details">
+                <p class="research-meta">{{ paper.status }}</p>
+                <h2 id="title-{{ paper.id }}" class="head-font">{{ paper.title }}</h2>
+                <p class="citation-authors">{{ paper.authors }}</p>
+                <p class="research-meta">{{ paper.venue }}</p>
+                {% if paper.note %}<p class="research-meta">{{ paper.note }}</p>{% endif %}
+                <div class="research-actions">
+                    {% if paper.preprint %}
+                    <a class="std-button std-button-secondary" href="{{ paper.preprint }}">{{ paper.preprint_label }}</a>
+                    {% else %}
+                    <a class="std-button std-button-secondary" href="{{ paper.pdf }}" data-pdf-title="{{ paper.title }}">{{ paper.pdf_label }}</a>
+                    {% endif %}
+                    {% if paper.source_code %}
+                    <a class="std-button std-button-secondary" href="{{ paper.source_code }}">Source code</a>
+                    {% endif %}
+                    <a class="std-button std-button-secondary" href="/research.html#{{ paper.id }}">Research overview</a>
+                </div>
+            </div>
+            <a class="citation-cover image-reveal" href="{{ paper.pdf }}" data-pdf-title="{{ paper.title }}"
+               aria-label="Preview PDF of {{ paper.title }}">
+                <img src="{{ paper.cover }}" width="{{ paper.cover_width }}" height="{{ paper.cover_height }}"
+                     alt="" decoding="async">
+            </a>
+        </article>
+        {% endfor %}
+    {% endfor %}
+</main>
+
+{% include "components/footer_nav.html" %}
+{% include "components/document_viewer.html" %}
+{% endblock %}
+
+{% block scripts %}
+<script src="/js/pages/pdf_viewer.js?v=_v2_paper"></script>
+<script src="/js/pages/publications.js"></script>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "components/research_figure.html" import research_figure %}
+
+{% block title %}Research | {{ home.name }}{% endblock %}
+
+{% block head_css %}
+<link rel="stylesheet" href="/css/pages/research.css">
+<link rel="stylesheet" href="/css/components/graduation_modal.css">
+{% endblock %}
+
+{% block content %}
+<main class="research-page research-index">
+    <header class="research-header">
+        <h1><span class="unified-page-title title-left underline-80px">Research</span></h1>
+        <p class="research-lead">{{ research.intro }}</p>
+        <nav class="research-jump" aria-label="Jump to study">
+            {% for study in research.studies %}
+            <a href="#{{ study.id }}">{{ study.name }}</a>
+            {% endfor %}
+        </nav>
+    </header>
+
+    {% for study in research.studies %}
+    <article class="research-row{{ ' research-row-reversed' if loop.index is even }}{{ ' research-row-text' if not study.figure }}"
+             id="{{ study.id }}" aria-labelledby="title-{{ study.id }}">
+        <div class="research-summary">
+            <p class="research-meta">{{ papers[study.paper].status if study.paper else study.status }}</p>
+            <h2 id="title-{{ study.id }}" class="head-font">{{ study.name }}</h2>
+            <p class="research-subtitle">{{ study.title }}</p>
+            <p>{{ study.summary }}</p>
+            {% if study.progress %}<p>{{ study.progress }}</p>{% endif %}
+            {% if study.planned %}<p class="research-meta">{{ study.planned }}</p>{% endif %}
+            {% set paper = papers[study.paper] if study.paper else none %}
+            {% set source_code = paper.source_code if paper else study.source_code %}
+            {% if paper or source_code or study.links or study.show_defence %}
+            <div class="research-actions">
+                {% if paper %}
+                <a class="std-button std-button-secondary" href="/publications.html#{{ paper.id }}">{{ 'Manuscript' if paper.id == 'escape-na1' else 'Paper' }} <span class="visually-hidden">for {{ study.name }}</span></a>
+                {% endif %}
+                {% if source_code %}
+                <a class="std-button std-button-secondary" href="{{ source_code }}">Source code <span class="visually-hidden">for {{ study.name }}</span></a>
+                {% endif %}
+                {% for link in study.links %}
+                <a class="std-button std-button-secondary" href="{{ link.url }}">{{ link.label }}</a>
+                {% endfor %}
+                {% if study.show_defence %}
+                <button class="std-button std-button-secondary" type="button"
+                        data-bs-toggle="modal" data-bs-target="#grad-project-modal">Graduation defence</button>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+        {% if study.figure %}
+        {{ research_figure(study.figure, 'eager' if loop.first else 'lazy') }}
+        {% endif %}
+    </article>
+    {% endfor %}
+</main>
+
+{% include "components/footer_nav.html" %}
+{% include "components/modal_shell.html" %}
+{% endblock %}
+
+{% block scripts %}
+<script src="/js/components/graduation_modal.js"></script>
+{% endblock %}

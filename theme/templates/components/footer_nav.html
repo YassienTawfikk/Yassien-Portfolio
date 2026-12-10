@@ -1,9 +1,10 @@
-<div class="footer-nav-container" style="{% if style %}{{ style }}{% endif %}">
+{% set url, label = next_page %}
+<div class="footer-nav-container"{% if style %} style="{{ style }}"{% endif %}>
     <a href="{{ url }}" class="footer-nav-link">
         <span class="footer-nav-label body-font">Next Chapter</span>
         <span class="footer-nav-title head-font">
             {{ label }}
-            <i class="fas fa-arrow-right footer-arrow"></i>
+            <i class="fas fa-arrow-right footer-arrow" aria-hidden="true"></i>
         </span>
     </a>
 </div>

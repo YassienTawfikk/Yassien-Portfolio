@@ -14,6 +14,8 @@ def collect_shell_assets(output_dir):
     shell_assets = [
         '/',
         '/index.html',
+        '/research.html',
+        '/publications.html',
         '/projects.html',
         '/credentials.html',
         '/skills.html',

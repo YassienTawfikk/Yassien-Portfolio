@@ -3,167 +3,228 @@
         {
             "category": "AI & Deep Learning",
             "category_icon": "fa-solid fa-brain",
-            "description": "Architecting advanced deep learning architectures and end-to-end pipelines for precision medical diagnostics and clinical decision support.",
+            "description": "I train 3D medical image models and test which architectures and training choices help them identify subtle lesions.",
             "skills": [
                 {
-                    "name": "Neural Network Design",
-                    "image_url": "/images/skills/brain.webp",
-                    "description": "Engineered custom model architectures (CNNs, Transformers) optimized for complex feature extraction in high-dimensional biomedical data."
+                    "name": "3D Medical Image Segmentation",
+                    "image_url": "/images/skills/brain-imaging.webp",
+                    "details": "U-Net, nnU-Net v2",
+                    "description": "Benchmarked five segmentation configurations in ESCAPE-NA1, including standard and residual-encoder nnU-Net v2 models trained jointly on volumetric CT and MRI."
                 },
                 {
-                    "name": "Medical Image Segmentation",
-                    "image_url": "/images/skills/brain-imaging.webp",
-                    "details": "U-Net, nnU-Net",
-                    "description": "Deployed state-of-the-art segmentation networks (U-Net, nnU-Net) to automate precise delineation of anatomical structures and pathologies in volumetric scans."
+                    "name": "Model Training",
+                    "image_url": "/images/skills/brain.webp",
+                    "description": "Used feature-based oversampling and augmentation in nnU-FCD to help the model learn subtle lesion features on FLAIR MRI."
                 },
                 {
                     "name": "Explainable AI (XAI)",
                     "image_url": "/images/skills/search-property.webp",
                     "details": "SHAP, Grad-CAM",
-                    "description": "Integrated interpretability frameworks to demystify black-box models, ensuring clinical trust through feature attribution and saliency mapping."
+                    "description": "Used Grad-CAM to visualise regions that influenced chest X-ray predictions and SHAP to examine feature contributions in breast cancer classification."
                 },
                 {
-                    "name": "EfficientNet",
+                    "name": "Transfer Learning",
                     "image_url": "/images/skills/processor.webp",
-                    "description": "Leveraged compound scaling methods to optimize model performance, balancing accuracy with computational efficiency for resource-constrained deployment."
+                    "details": "ResNet-50",
+                    "description": "Used pretrained ResNet-50 features and then fine-tuned the model for paediatric pneumonia classification on chest X-rays."
+                }
+            ]
+        },
+        {
+            "category": "Multicentre Evaluation & Statistics",
+            "category_icon": "fa-solid fa-chart-line",
+            "description": "I evaluate segmentation models at hospitals held out from training and measure which lesions they miss.",
+            "skills": [
+                {
+                    "name": "Cross-validation",
+                    "image_url": "/images/skills/collage.webp",
+                    "details": "Patients and held-out hospitals",
+                    "description": "Designed patient-level five-fold and hospital-grouped internal–external cross-validation for ESCAPE-NA1, covering 344 patients from 44 hospitals."
+                },
+                {
+                    "name": "Paired Bootstrap",
+                    "image_url": "/images/skills/barcode.webp",
+                    "description": "Computed paired bootstrap confidence intervals for Dice differences between segmentation models evaluated on the same cases."
+                },
+                {
+                    "name": "Segmentation Error Analysis",
+                    "image_url": "/images/skills/search-property.webp",
+                    "description": "Counted missed haemorrhagic components and false positives, and measured signed and absolute volume errors in ESCAPE-NA1."
                 }
             ]
         },
         {
             "category": "Computer Vision & Imaging",
             "category_icon": "fa-solid fa-eye",
-            "description": "Processing multi-modal medical imaging datasets (MRI/CT) to extract high-fidelity clinical biomarkers for diagnostic enhancement.",
+            "description": "I prepare medical scans for analysis, extract image features, and simulate imaging data for model training.",
             "skills": [
                 {
                     "name": "Image Preprocessing",
                     "image_url": "/images/skills/image-file.webp",
-                    "details": "MRI, CT, Denoising",
-                    "description": "Implemented rigorous preprocessing pipelines including normalization, artifact removal, and bias field correction to standardize input data."
+                    "details": "CT, MRI, NIfTI",
+                    "description": "Prepared volumetric CT and MRI for segmentation using modality-specific intensity normalisation and resampling."
                 },
                 {
                     "name": "Feature Extraction",
                     "image_url": "/images/skills/barcode.webp",
-                    "description": "Deriving quantitative radiomic features and texture descriptors to characterize tissue heterogeneity and disease progression."
+                    "description": "Used SIFT keypoints and descriptors for image matching in SiftSee."
                 },
                 {
                     "name": "Dimensionality Reduction",
                     "image_url": "/images/skills/collapse.webp",
-                    "details": "PCA, t-SNE",
-                    "description": "Applied manifold learning techniques to project high-dimensional feature spaces into interpretable latent representations."
+                    "details": "PCA",
+                    "description": "Used PCA to visualise patient clusters in MediCluster and to build eigenface representations for FaceVector."
                 },
                 {
-                    "name": "Multi-modal Analysis",
+                    "name": "Multimodal Analysis",
                     "image_url": "/images/skills/collage.webp",
-                    "description": "Synthesized heterogeneous data streams (MRI, CT, Clinical Metadata) to construct holistic patient profiles for robust predictive modeling."
+                    "description": "Analysed CT and MRI results separately in ESCAPE-NA1 to see whether model performance differed by modality."
+                },
+                {
+                    "name": "Synthetic Imaging",
+                    "image_url": "/images/skills/brain-imaging.webp",
+                    "description": "Used anatomical label maps, synthetic lesion generation, and 3D domain randomisation in SynthFCD, then fine-tuned on real FLAIR MRI."
+                },
+                {
+                    "name": "Ultrasound Simulation",
+                    "image_url": "/images/skills/audio-wave.webp",
+                    "description": "Developing physics-informed neonatal cranial ultrasound simulations for cerebellar segmentation in ScUS. Validation against paired MRI is planned."
                 }
             ]
         },
         {
             "category": "Frameworks & Tools",
             "category_icon": "fa-solid fa-toolbox",
-            "description": "Leveraging industry-standard ecosystems for scalable data science, machine learning, and computational bio-signal processing.",
+            "description": "I use these tools to prepare data, run GPU experiments, and reproduce inference and evaluation.",
             "skills": [
+                {
+                    "name": "GPU Computing",
+                    "image_url": "/images/skills/processor.webp",
+                    "details": "ARC, Slurm, Linux, Git",
+                    "description": "Ran segmentation experiments on the University of Calgary’s ARC cluster with Slurm job arrays and dependencies. Used Linux and Git for reproducible workflows from preprocessing through inference and evaluation."
+                },
                 {
                     "name": "PyTorch",
                     "image_url": "/images/skills/pytorch-original.svg",
-                    "description": "Developed and trained dynamic neural networks for research-grade medical imaging and sequence modeling applications."
+                    "description": "Trained 3D medical segmentation models using mixed-precision GPU training."
                 },
                 {
                     "name": "TensorFlow",
                     "image_url": "/images/skills/tensorflow-original.svg",
-                    "description": "Orchestrated production-ready deep learning pipelines and model serving infrastructure for scalable clinical deployment."
+                    "description": "Used TensorFlow for MRI tumour classification in NeuroPathX and ECG arrhythmia detection in PulseSpy."
                 },
                 {
                     "name": "MONAI",
                     "image_url": "/images/skills/MONAI-logo-color.webp",
-                    "description": "Utilized domain-specific frameworks to accelerate development of healthcare imaging workflows, ensuring reproducibility and standard compliance."
+                    "description": "Used MONAI’s Attention U-Net implementation in the ESCAPE-NA1 architecture benchmark."
                 },
                 {
-                    "name": "Scikit-learn",
+                    "name": "scikit-learn",
                     "image_url": "/images/skills/scikitlearn-original.svg",
-                    "description": "Implemented classical machine learning algorithms for robust classification, regression, and clustering analysis on tabular clinical data."
+                    "description": "Benchmarked Random Forest and XGBoost regressors for weekly sales forecasting in SmartRetailRegressor."
                 },
                 {
                     "name": "OpenCV",
                     "image_url": "/images/skills/opencv-original.svg",
-                    "description": "Engineered real-time image processing solutions for geometric transformation, filtering, and object detection tasks."
+                    "description": "Built filtering, edge detection, and histogram equalisation tools in Pixelizing."
                 },
                 {
-                    "name": "Pandas",
+                    "name": "pandas",
                     "image_url": "/images/skills/pandas-original.svg",
-                    "description": "Performed high-volume data manipulation, cleaning, and time-series analysis to structure unstructured medical datasets."
+                    "description": "Cleaned and merged tabular datasets and engineered calendar, holiday, and store features for sales forecasting."
                 },
                 {
                     "name": "SciPy",
                     "image_url": "/images/skills/python-original.svg",
-                    "description": "Computed advanced mathematical operations for spectral analysis, optimization, and statistical modeling in biomedical research."
+                    "description": "Used SciPy in signal-processing projects including PulseSpy and SonoMetric."
                 }
             ]
         },
         {
             "category": "Software Engineering",
             "category_icon": "fa-solid fa-code",
-            "description": "Delivering full-stack software solutions and intuitive GUI applications with a focus on modular architecture and user experience.",
+            "description": "I build web applications, inference APIs, and desktop interfaces for imaging, signals, and data.",
             "skills": [
                 {
                     "name": "Python",
                     "image_url": "/images/skills/python-original.svg",
-                    "description": "Utilized as the primary driver for AI pipelines, scripting automation, and rapid prototyping of biomedical applications."
+                    "description": "Built configurable Python workflows for preprocessing data, training models, and running inference."
                 },
                 {
-                    "name": "C++",
+                    "name": "C and C++",
                     "image_url": "/images/skills/cplusplus-original.svg",
-                    "description": "Optimized low-level system performance for resource-intensive medical imaging algorithms and embedded device control."
+                    "description": "Program in C and C++ for low-level applications, including peripheral drivers in embedded C."
                 },
                 {
                     "name": "Java",
                     "image_url": "/images/skills/java-original.svg",
-                    "description": "Architected object-oriented solutions for scalable enterprise healthcare systems and Android-based mHealth applications."
+                    "description": "Built CheckMate, a Java Swing chess game with move validation and game-state tracking."
                 },
                 {
                     "name": "JavaScript",
                     "image_url": "/images/skills/javascript-original.svg",
-                    "description": "Enabled dynamic client-side interactivity and asynchronous data visualization for web-based medical dashboards."
+                    "description": "Built browser interactions and visualisations for projects such as SequenceAlignX."
                 },
                 {
                     "name": "HTML5 & CSS3",
                     "image_url": "/images/skills/html5-original.svg",
-                    "description": "Structured semantic content and implemented responsive design principles to ensure accessibility across clinical interfaces."
+                    "description": "Built responsive pages for projects including the Flask-based Hospital System Website."
                 },
                 {
                     "name": "GUI Development",
                     "image_url": "/images/skills/web-design.webp",
                     "details": "PyQt, Tkinter",
-                    "description": "Designed ergonomic graphical user interfaces to facilitate clinician-software interaction and visualization of complex data."
+                    "description": "Built a PyQt interface with background workers for interactive Fourier image analysis in Image FT Mixer Pro."
+                },
+                {
+                    "name": "Web APIs & Apps",
+                    "image_url": "/images/skills/web-design.webp",
+                    "details": "FastAPI, Flask",
+                    "description": "Served MRI model inference through FastAPI in NeuroPathX and built a Flask application for hospital appointment workflows."
+                },
+                {
+                    "name": "LLM Orchestration",
+                    "image_url": "/images/skills/collage.webp",
+                    "description": "Orchestrated multiple Gemini agents in TrioSage-AI and combined their responses through a synthesis step."
                 }
             ]
         },
         {
             "category": "Biomedical & Embedded",
             "category_icon": "fa-solid fa-heart-pulse",
-            "description": "Bridging biological interfaces and digital systems through real-time signal processing and embedded firmware development.",
+            "description": "I build signal-processing tools and embedded prototypes, support digital pathology workflows, and communicate biomedical research.",
             "skills": [
                 {
                     "name": "Signal Processing",
                     "image_url": "/images/skills/audio-wave.webp",
-                    "details": "ECG, EEG, Filtering",
-                    "description": "Applied digital signal processing techniques (FFT, Wavelet Transforms) to extract physiological markers from noisy biosignals."
+                    "details": "ECG, Doppler, Filtering",
+                    "description": "Processed ECG signals for arrhythmia detection and used short-time Fourier analysis to display Doppler spectra."
                 },
                 {
                     "name": "STM32",
                     "image_url": "/images/skills/embeddedc-original.svg",
-                    "description": "Programmed ARM Cortex-M microcontrollers for precise peripheral control and data acquisition in portable medical devices."
+                    "description": "Programmed STM32F401VE peripherals for interrupt-driven input, timer capture, and display multiplexing."
                 },
                 {
                     "name": "Embedded Systems",
                     "image_url": "/images/skills/integrated-circuit.webp",
-                    "description": "Engineered firmware for real-time monitoring systems, prioritizing power efficiency and reliability in critical care hardware."
+                    "description": "Built sensors and motor control into ConveyorX using infrared detection, ADC input, and PWM."
                 },
                 {
                     "name": "Bioinformatics",
                     "image_url": "/images/skills/dna-helix.webp",
                     "details": "Genomics, Microbiome",
-                    "description": "Analyzed high-throughput genomic and microbiome data to uncover biomarkers and support personalized medicine initiatives."
+                    "description": "Analysed microbiome profiles and selected microbial features for oral cancer risk prediction."
+                },
+                {
+                    "name": "Digital Pathology",
+                    "image_url": "/images/skills/brain-imaging.webp",
+                    "description": "At Optoscient, supported digital pathology systems, helped integrate imaging hardware and software, and worked with clinical teams adopting the tools."
+                },
+                {
+                    "name": "Scientific Communication",
+                    "image_url": "/images/skills/image-file.webp",
+                    "description": "Co-authored manuscripts, prepared research figures, and gave an oral presentation on nnU-FCD at IEEE EMBC 2026."
                 }
             ]
         }

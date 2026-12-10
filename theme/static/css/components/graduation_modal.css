@@ -1,0 +1,139 @@
+#grad-project-modal .grad-modal-header,
+#grad-project-modal .grad-modal-body {
+    padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+#grad-project-modal .grad-modal-header {
+    padding-bottom: 0;
+    align-items: flex-start;
+    border-bottom: 0 !important;
+}
+
+#grad-project-modal .grad-modal-title {
+    margin-bottom: 0.25rem;
+    font-size: 1.35rem;
+}
+
+#grad-project-modal .grad-modal-header p,
+.grad-project-credits {
+    color: #bdbdbd;
+    font-size: 0.875rem;
+}
+
+#grad-project-modal .grad-modal-header .btn-close {
+    flex: none;
+    margin: 0 0 0 0.75rem;
+}
+
+.grad-project-content {
+    color: var(--secondary-white-color);
+    font: 400 0.95rem/1.6 "Roboto", sans-serif;
+}
+
+.grad-project-badges .badge {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #5c5c5c;
+    color: var(--secondary-white-color);
+    font-weight: 400;
+    white-space: normal;
+}
+
+.grad-video-player {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #121212;
+    border-radius: 0.5rem;
+}
+
+.grad-video-player iframe,
+.grad-video-poster.std-button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: inherit;
+}
+
+.grad-video-poster.std-button {
+    position: relative;
+    padding: 0;
+    background: transparent;
+}
+
+.grad-video-poster.std-button[hidden] {
+    display: none;
+}
+
+.grad-video-poster:focus-visible {
+    outline: 2px solid var(--white-color);
+    outline-offset: 3px;
+}
+
+.grad-video-poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    filter: grayscale(100%);
+}
+
+.grad-video-poster i {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    color: var(--white-color);
+    text-shadow: 0 2px 10px #000;
+    font-size: 2.75rem;
+}
+
+.grad-project-content a {
+    color: var(--white-color);
+    text-underline-offset: 0.2em;
+}
+
+.grad-watch-link {
+    display: inline-block;
+    margin-block: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+.grad-project-description {
+    margin-bottom: 1.5rem;
+}
+
+.gp-pipeline-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: clamp(0.75rem, 3vw, 1.25rem);
+    border: 1px solid #484848;
+    border-radius: 0.5rem;
+}
+
+.gp-pipeline-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    filter: grayscale(100%);
+    margin-bottom: 0.75rem;
+    border-radius: 0.25rem;
+}
+
+.gp-pipeline-card h3 {
+    color: var(--white-color);
+    margin-bottom: 0.2rem;
+}
+
+.gp-pipeline-card a {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.grad-resource-links {
+    margin-block: 1.5rem;
+}
+
+.grad-project-credits {
+    margin-bottom: 0;
+}

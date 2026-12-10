@@ -1,5 +1,5 @@
-const CACHE_NAME = 'portfolio-cache-v7';
-const ASSETS_CACHE = 'assets-cache-v7';
+const CACHE_NAME = 'portfolio-cache-v9.2';
+const ASSETS_CACHE = 'assets-cache-v9.2';
 const PRECACHE_URLS = []; // Will be populated by build script during deployment
 
 // Install Event: Cache core static assets immediately
