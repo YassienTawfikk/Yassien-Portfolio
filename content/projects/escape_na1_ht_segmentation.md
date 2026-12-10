@@ -2,7 +2,7 @@
 title: ESCAPE-NA1 HT Segmentation
 short_description: Automated haemorrhagic transformation segmentation across CT and MRI, evaluated on 344 patients from 44 hospitals in the ESCAPE-NA1 trial.
 order: -2
-overview_image: /images/projects/ESCAPE-NA1_Approved_4096x4096.webp
+overview_image: /images/projects/ESCAPE-NA1_Poster.webp
 year: '2027'
 domain_id: medical_ai
 category_id: ai_data_science

@@ -22,7 +22,6 @@ custom_badge: IEEE EMBC Finalist
 github_link: https://github.com/YassienTawfikk/nnU-FCD
 paper_link: /documents/nnU_FCD.pdf
 arxiv_link: https://arxiv.org/abs/2612.15165
-doi_link: https://doi.org/10.48550/arXiv.2612.15165
 ---
 
 Supervised deep learning pipeline utilizing nnU-Net architecture for Focal Cortical Dysplasia (FCD Type II) lesion segmentation in 3D FLAIR MRI. The research paper is now available on arXiv. Developed as part of a Graduation Project at Cairo University.
