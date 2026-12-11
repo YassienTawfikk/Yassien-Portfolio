@@ -1,11 +1,9 @@
 {% macro research_figure(figure, load='lazy') %}
 <figure class="research-figure">
-    {% set image_url = "/images/research/" ~ figure.file %}
-    <a href="{{ image_url }}" class="research-figure-link image-reveal" title="Open full-size figure">
-        <img src="{{ image_url }}" width="{{ figure.width }}" height="{{ figure.height }}"
+    <div class="image-reveal">
+        <img src="/images/research/{{ figure.file }}" width="{{ figure.width }}" height="{{ figure.height }}"
              alt="{{ figure.alt }}" loading="{{ load }}" decoding="async">
-        <span class="visually-hidden">Open full-size figure</span>
-    </a>
+    </div>
     <figcaption>{{ figure.caption }}</figcaption>
 </figure>
 {% endmacro %}

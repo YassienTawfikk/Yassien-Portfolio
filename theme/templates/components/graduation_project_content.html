@@ -6,14 +6,18 @@
     </ul>
 
     <div class="grad-video-player" data-defence-player>
-        <button class="std-button std-button-primary grad-video-poster" type="button" data-defence-play
-                data-video-url="{{ defence.embed }}" aria-label="Play defence video">
-            <img src="{{ defence.poster }}" alt="" loading="lazy" decoding="async">
-            <i class="fas fa-play" aria-hidden="true"></i>
-        </button>
+        <div class="grad-video-frame">
+            <img class="grad-video-poster" src="{{ defence.poster }}" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="grad-video-actions">
+            <button class="std-button std-button-primary grad-video-play" type="button" data-defence-play
+                    data-video-url="{{ defence.embed }}">
+                <i class="fas fa-play" aria-hidden="true"></i> Play defence video
+            </button>
+            <a class="grad-watch-link" href="{{ defence.video }}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+        </div>
     </div>
 
-    <a class="grad-watch-link" href="{{ defence.video }}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
     <p class="grad-project-description">{{ defence.description }}</p>
 
     <div class="row g-4 mb-4">

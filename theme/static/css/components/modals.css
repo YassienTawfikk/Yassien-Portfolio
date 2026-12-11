@@ -187,6 +187,41 @@
         height: 100% !important;
         border-radius: 0 !important;
     }
+
+    #videoModalBody iframe {
+        display: block;
+        height: min(500px, 65dvh) !important;
+    }
+}
+
+@media (max-width: 1024px) and (max-height: 480px) and (orientation: landscape) {
+    #certificate-modal .modal-content,
+    #society-certificate-modal .modal-content,
+    #skill-modal .modal-content,
+    #videoModal .modal-content {
+        max-height: calc(100dvh - 2 * var(--bs-modal-margin));
+    }
+
+    #certificate-modal .modal-body,
+    #society-certificate-modal .modal-body,
+    #skill-modal .modal-body,
+    #videoModal .modal-body {
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    .gallery-container {
+        min-height: 0;
+    }
+
+    .gallery-image {
+        max-height: 58dvh;
+    }
+
+    #videoModalBody iframe {
+        display: block;
+        height: 55dvh !important;
+    }
 }
 
 /* Honor prefers-reduced-motion: opacity fade only, no scale-in */

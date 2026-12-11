@@ -1,5 +1,7 @@
 document.querySelectorAll('[data-defence-player]').forEach(container => {
     const playButton = container.querySelector('[data-defence-play]');
+    const frame = container.querySelector('.grad-video-frame');
+    const poster = frame.querySelector('.grad-video-poster');
     const modal = container.closest('.modal');
 
     playButton.addEventListener('click', () => {
@@ -9,7 +11,8 @@ document.querySelectorAll('[data-defence-player]').forEach(container => {
         player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
         player.referrerPolicy = 'strict-origin-when-cross-origin';
         player.allowFullscreen = true;
-        container.appendChild(player);
+        frame.appendChild(player);
+        poster.hidden = true;
         playButton.hidden = true;
         player.focus();
     });
@@ -25,7 +28,8 @@ document.querySelectorAll('[data-defence-player]').forEach(container => {
     });
 
     modal.addEventListener('hide.bs.modal', () => {
-        container.querySelector('iframe')?.remove();
+        frame.querySelector('iframe')?.remove();
+        poster.hidden = false;
         playButton.hidden = false;
     });
 

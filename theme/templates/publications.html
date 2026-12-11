@@ -3,7 +3,7 @@
 {% block title %}Publications | {{ home.name }}{% endblock %}
 
 {% block head_css %}
-<link rel="stylesheet" href="/css/pages/research.css">
+<link rel="stylesheet" href="/css/pages/research.css?v=2">
 <link rel="stylesheet" href="/css/pages/publications.css">
 {% endblock %}
 
@@ -25,6 +25,7 @@
                 <div class="research-actions">
                     {% if paper.preprint %}
                     <a class="std-button std-button-secondary" href="{{ paper.preprint }}">{{ paper.preprint_label }}</a>
+                    <a class="std-button std-button-secondary" href="{{ paper.pdf }}" download>Download PDF</a>
                     {% else %}
                     <a class="std-button std-button-secondary" href="{{ paper.pdf }}" data-pdf-title="{{ paper.title }}">{{ paper.pdf_label }}</a>
                     {% endif %}
@@ -34,11 +35,10 @@
                     <a class="std-button std-button-secondary" href="/research.html#{{ paper.id }}">Research overview</a>
                 </div>
             </div>
-            <a class="citation-cover image-reveal" href="{{ paper.pdf }}" data-pdf-title="{{ paper.title }}"
-               aria-label="Preview PDF of {{ paper.title }}">
+            <div class="citation-cover image-reveal">
                 <img src="{{ paper.cover }}" width="{{ paper.cover_width }}" height="{{ paper.cover_height }}"
                      alt="" decoding="async">
-            </a>
+            </div>
         </article>
         {% endfor %}
     {% endfor %}

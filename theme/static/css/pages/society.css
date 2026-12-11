@@ -98,6 +98,13 @@
     z-index: 1;
 }
 
+.society-cert-trigger {
+    flex: 0 0 auto;
+    align-self: center;
+    min-width: 0;
+    padding: 4px 6px;
+}
+
 .society-card-text {
     display: flex;
     flex-direction: column;
@@ -218,7 +225,7 @@ i {
     .involvement-box {
         margin-left: 0;
         width: 85vw;
-        min-width: 350px;
+        min-width: min(350px, 100%);
         scroll-snap-align: center;
         margin-right: 0;
         display: flex;

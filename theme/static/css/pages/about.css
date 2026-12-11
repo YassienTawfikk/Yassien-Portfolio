@@ -161,3 +161,10 @@
         width: 100%;
     }
 }
+
+@media (max-width: 1024px) and (max-height: 480px) and (orientation: landscape) {
+    .images-holder {
+        min-height: 0;
+        height: 40svh;
+    }
+}

@@ -500,6 +500,12 @@ textarea.zen-input {
     }
 }
 
+@media (max-width: 1024px) and (max-height: 600px) and (orientation: landscape) {
+    .contact-content-section {
+        width: 100%;
+    }
+}
+
 /* =========================================================
    Notification Modal
    ========================================================= */

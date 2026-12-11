@@ -45,11 +45,11 @@
       "status": "Research in progress",
       "summary": "Can synthetic lesions reduce dependence on scarce expert annotations and improve segmentation across scanners? As part of my Cairo University graduation research, I worked on custom lesion synthesis and 3D domain-randomised training for type II focal cortical dysplasia on FLAIR MRI.",
       "figure": {
-        "file": "synthfcd-label-map.webp",
-        "width": 1088,
-        "height": 1114,
-        "alt": "Sagittal anatomical label map with distinct regions for brain tissues and a white lesion mask",
-        "caption": "Fused anatomical label map from slide 36 of the graduation defence. The SynthSeg anatomy is fused with the lesion mask in white to form an input to the SynthFCD pipeline."
+        "file": "synthfcd-flair-label-map.webp",
+        "width": 4251,
+        "height": 2012,
+        "alt": "Three axial brain panels showing FLAIR MRI, the scan with the lesion mask overlaid, and the colour-coded SynthFCD label map",
+        "caption": "An axial FLAIR slice (left), its lesion mask overlaid on the scan (centre), and the SynthFCD anatomical label map with the same lesion boundary (right)."
       },
       "progress": "In preliminary tests on the 28 held-out Bonn scans, synthetic-only training transferred to healthy brain anatomy but yielded a mean lesion Dice of 0.091. Fine-tuning on real MRI improved lesion overlap, and the supervised model still performed better.",
       "source_code": "https://github.com/YassienTawfikk/SynthFCD",

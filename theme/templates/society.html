@@ -3,7 +3,7 @@
 {% block title %}Society | Yassien Tawfik{% endblock %}
 
 {% block head_css %}
-<link rel="stylesheet" href="/css/pages/society.css">
+<link rel="stylesheet" href="/css/pages/society.css?v=3">
 {% endblock %}
 
 {% block content %}
@@ -38,9 +38,12 @@
                         {% endif %}
                         
                         {% if item.certficates %}
-                        <div class="cert-icon-container society-cert-trigger" data-certs='{{ (item.certficates if item.certficates is iterable and item.certficates is not string else [item.certficates]) | tojson }}'>
-                            <i class="fa-solid fa-scroll social-icons"></i>
-                        </div>
+                        <button type="button" class="std-button std-button-secondary society-cert-trigger"
+                                aria-label="View certificates" title="View certificates"
+                                aria-haspopup="dialog" aria-controls="society-certificate-modal"
+                                data-certs='{{ (item.certficates if item.certficates is iterable and item.certficates is not string else [item.certficates]) | tojson }}'>
+                            <i class="fa-solid fa-scroll social-icons" aria-hidden="true"></i>
+                        </button>
                         {% endif %}
                     </span>
                 </div>
