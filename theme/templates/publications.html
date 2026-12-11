@@ -25,7 +25,6 @@
                 <div class="research-actions">
                     {% if paper.preprint %}
                     <a class="std-button std-button-secondary" href="{{ paper.preprint }}">{{ paper.preprint_label }}</a>
-                    <a class="std-button std-button-secondary" href="{{ paper.pdf }}" download>Download PDF</a>
                     {% else %}
                     <a class="std-button std-button-secondary" href="{{ paper.pdf }}" data-pdf-title="{{ paper.title }}">{{ paper.pdf_label }}</a>
                     {% endif %}
