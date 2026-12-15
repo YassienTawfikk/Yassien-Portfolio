@@ -72,6 +72,7 @@ def render_pages(site_data):
         next_page = navigation[(index + 1) % len(navigation)]
         render(template_name, output_name, url, next_page=next_page)
 
+    render('mcp.html', 'mcp.html', '/mcp.html', next_page=navigation[0])
     render('graduation_project.html', 'projects/graduation-project/index.html',
            '/research.html', nav_current='location')
 

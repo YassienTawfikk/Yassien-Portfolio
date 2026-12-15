@@ -14,7 +14,7 @@ document.addEventListener('click', function (event) {
     }
 
     // Close menu when clicking a link (mobile UX)
-    if (event.target.closest('.nav-link') && navMenu && navMenu.classList.contains('active')) {
+    if (event.target.closest('#navbar-menu-list a') && navMenu.classList.contains('active')) {
         const toggleBtn = document.getElementById('navbar-toggle-btn');
         if (toggleBtn) {
             toggleBtn.classList.remove('active');

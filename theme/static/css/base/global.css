@@ -342,29 +342,12 @@ i {
    ========================================================= */
 .footer-nav-container {
     margin-top: 80px;
-    padding: 60px 0 36px;
+    padding: 60px 0;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 16px;
     width: 100%;
-}
-
-.footer-mcp-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--secondary-white-color);
-    font-size: 0.9rem;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-}
-
-.footer-mcp-link:hover,
-.footer-mcp-link:focus-visible {
-    color: var(--white-color);
 }
 
 .footer-nav-link {

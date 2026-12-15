@@ -24,7 +24,6 @@
         }
     ],
     "mcp_connection": {
-        "title": "Connect to MCP",
         "label": "MCP",
         "instructions": "Add to your AI app via Streamable HTTP.",
         "url": "https://yassientawfikk-portfolio-mcp-server.hf.space/mcp",

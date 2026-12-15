@@ -1,0 +1,13 @@
+{
+    "title": "Portfolio MCP",
+    "intro": "Connect your AI app to my portfolio.",
+    "server_label": "Server URL",
+    "copy_label": "Copy URL",
+    "instructions": "Add the URL as a remote MCP server in your AI app and choose Streamable HTTP.",
+    "capabilities_title": "What you can do",
+    "capabilities": [
+        "Find my research, publications, source code, and project demos.",
+        "Access my résumé and certificates.",
+        "Draft a message and, in a compatible app, send it through my contact form after approving it."
+    ]
+}

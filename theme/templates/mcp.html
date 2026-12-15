@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ mcp.title }} | {{ home.name }}{% endblock %}
+
+{% block head_css %}
+<link rel="stylesheet" href="/css/pages/mcp.css">
+{% endblock %}
+
+{% block content %}
+{% set connection = contact.mcp_connection %}
+<main class="mcp-page">
+    <header>
+        <h1 class="unified-page-title title-left underline-80px">{{ mcp.title }}</h1>
+        <p class="mcp-intro">{{ mcp.intro }}</p>
+    </header>
+
+    <section aria-labelledby="mcp-server-label">
+        <h2 class="head-font" id="mcp-server-label">{{ mcp.server_label }}</h2>
+        <code id="mcp-server-url" class="mcp-server-url" tabindex="0">{{ connection.url }}</code>
+        <div class="mcp-copy-actions">
+            <button type="button" class="std-button std-button-secondary" data-copy-target="mcp-server-url"
+                    aria-describedby="mcp-instructions" data-copy-success="{{ connection.copy_success }}"
+                    data-copy-fallback="{{ connection.copy_fallback }}">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                {{ mcp.copy_label }}
+            </button>
+            <span class="copy-feedback" role="status"></span>
+        </div>
+        <p id="mcp-instructions">{{ mcp.instructions }}</p>
+    </section>
+
+    <section aria-labelledby="mcp-capabilities-title">
+        <h2 class="head-font" id="mcp-capabilities-title">{{ mcp.capabilities_title }}</h2>
+        <ul class="mcp-capabilities">
+            {% for capability in mcp.capabilities %}
+            <li>{{ capability }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+</main>
+
+{% with style="margin-top: 0" %}
+    {% include "components/footer_nav.html" %}
+{% endwith %}
+{% endblock %}
+
+{% block scripts %}
+<script src="/js/utils/copy_controls.js"></script>
+{% endblock %}

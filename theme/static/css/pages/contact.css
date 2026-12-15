@@ -196,7 +196,7 @@
 .mcp-copy-row {
     position: relative;
     gap: 0.75rem;
-    scroll-margin-top: 1.25rem;
+    scroll-margin-top: max(1.25rem, calc(100svh - 6rem));
 }
 
 .mcp-label {

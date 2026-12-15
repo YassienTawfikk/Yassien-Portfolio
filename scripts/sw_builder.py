@@ -23,6 +23,7 @@ def collect_shell_assets(output_dir):
         '/education.html',
         '/society.html',
         '/contact.html',
+        '/mcp.html',
     ]
 
     for asset_root in ('css', 'js'):
