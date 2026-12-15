@@ -30,8 +30,8 @@
           "venue": "Submitted to Medical Imaging with Deep Learning (MIDL 2027)",
           "status": "Under review at MIDL 2027",
           "cover": "/images/research/escape-na1-manuscript.webp",
-          "pdf": "/documents/ESCAPE-NA1_HT_Segmentation.pdf",
-          "pdf_label": "Read paper",
+          "preprint": "https://arxiv.org/abs/2612.19203",
+          "preprint_label": "arXiv",
           "source_code": "https://github.com/YassienTawfikk/Escape-NA1-HT",
           "cover_width": 1400,
           "cover_height": 1811

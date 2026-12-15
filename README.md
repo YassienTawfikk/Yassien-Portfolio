@@ -22,6 +22,13 @@ This is the **V2** iteration of my personal portfolio. It is a high-performance,
 - **Styling**: Bootstrap 5, FontAwesome
 - **Deployment**: Vercel (Static)
 
+## Portfolio MCP server
+
+The site build writes `public/portfolio-data.json` from the same content used by
+the website. The separate MCP server bundles this export for stdio and Streamable
+HTTP clients. Run `python3 scripts/sync_mcp.py` after building the site to refresh
+the export and public documents in the server’s checkout. [MCP server repository](https://huggingface.co/spaces/yassientawfikk/portfolio-mcp-server)
+
 ---
 
 ### Author

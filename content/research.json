@@ -42,7 +42,6 @@
       "id": "synthfcd",
       "name": "SynthFCD",
       "title": "Synthetic training data for FCD II segmentation",
-      "status": "Research in progress",
       "summary": "Can synthetic lesions reduce dependence on scarce expert annotations and improve segmentation across scanners? As part of my Cairo University graduation research, I worked on custom lesion synthesis and 3D domain-randomised training for type II focal cortical dysplasia on FLAIR MRI.",
       "figure": {
         "file": "synthfcd-flair-label-map.webp",
@@ -89,7 +88,7 @@
     "supervisors": "Dr. Aya Khalaf (Yale), Dr. Tamer Basha (Cairo), Eng. Mahmoud Salman (Western)",
     "modal_title": "Automated Lesion Segmentation in Epilepsy",
     "modal_context": "Graduation Project · Cairo University · July 2026",
-    "description": "Built two deep learning pipelines for automated Focal Cortical Dysplasia (FCD Type II) lesion segmentation in 3D FLAIR MRI, supporting pre-surgical evaluation in drug-resistant epilepsy. One is a supervised nnU-Net approach that became an IEEE EMBC finalist; the other tests whether synthetic data can remove the field’s data-scarcity bottleneck.",
+    "description": "Built two deep learning pipelines for automated Focal Cortical Dysplasia (FCD Type II) lesion segmentation in 3D FLAIR MRI, supporting pre-surgical evaluation in drug-resistant epilepsy. The supervised nnU-Net study was an IEEE EMBC finalist. SynthFCD tested whether synthetic lesions could reduce reliance on manually annotated MRI.",
     "badges": [
       "IEEE EMBC finalist",
       "2 pipelines",
@@ -105,7 +104,6 @@
       },
       {
         "name": "SynthFCD",
-        "status": "Research in progress",
         "poster": "/images/projects/synthfcd-card.webp",
         "alt": "SynthFCD poster showing the synthesis pipeline and a colour-coded label map",
         "code": "https://github.com/YassienTawfikk/SynthFCD"

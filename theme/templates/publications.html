@@ -24,12 +24,12 @@
                 {% if paper.note %}<p class="research-meta">{{ paper.note }}</p>{% endif %}
                 <div class="research-actions">
                     {% if paper.preprint %}
-                    <a class="std-button std-button-secondary" href="{{ paper.preprint }}">{{ paper.preprint_label }}</a>
+                    <a class="std-button std-button-secondary" href="{{ paper.preprint }}" target="_blank" rel="noopener noreferrer">{{ paper.preprint_label }}</a>
                     {% else %}
                     <a class="std-button std-button-secondary" href="{{ paper.pdf }}" data-pdf-title="{{ paper.title }}">{{ paper.pdf_label }}</a>
                     {% endif %}
                     {% if paper.source_code %}
-                    <a class="std-button std-button-secondary" href="{{ paper.source_code }}">Source code</a>
+                    <a class="std-button std-button-secondary" href="{{ paper.source_code }}" target="_blank" rel="noopener noreferrer">Source code</a>
                     {% endif %}
                     <a class="std-button std-button-secondary" href="/research.html#{{ paper.id }}">Research overview</a>
                 </div>

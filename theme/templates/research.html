@@ -21,16 +21,17 @@
     </header>
 
     {% for study in research.studies %}
+    {% set paper = papers[study.paper] if study.paper else none %}
+    {% set status = paper.status if paper else study.status %}
     <article class="research-row{{ ' research-row-reversed' if loop.index is even }}{{ ' research-row-text' if not study.figure }}"
              id="{{ study.id }}" aria-labelledby="title-{{ study.id }}">
         <div class="research-summary">
-            <p class="research-meta">{{ papers[study.paper].status if study.paper else study.status }}</p>
+            {% if status %}<p class="research-meta">{{ status }}</p>{% endif %}
             <h2 id="title-{{ study.id }}" class="head-font">{{ study.name }}</h2>
             <p class="research-subtitle">{{ study.title }}</p>
             <p>{{ study.summary }}</p>
             {% if study.progress %}<p>{{ study.progress }}</p>{% endif %}
             {% if study.planned %}<p class="research-meta">{{ study.planned }}</p>{% endif %}
-            {% set paper = papers[study.paper] if study.paper else none %}
             {% set source_code = paper.source_code if paper else study.source_code %}
             {% if paper or source_code or study.links or study.show_defence %}
             <div class="research-actions">

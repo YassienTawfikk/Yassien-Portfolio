@@ -6,6 +6,7 @@ import os
 import shutil
 from jinja2 import Environment, FileSystemLoader
 from content_loader import load_data, validate_content, process_projects
+from mcp_snapshot import write_snapshot
 from sw_builder import inject_sw
 
 # ── Configuration ────────────────────────────────────────────
@@ -98,6 +99,7 @@ def build():
 
     # 5. Render pages
     render_pages(site_data)
+    write_snapshot(site_data, OUTPUT_DIR)
 
     print("Build complete. Output in public/")
 

@@ -26,7 +26,7 @@
             <article class="gp-pipeline-card">
                 <img class="gp-pipeline-img" src="{{ pipeline.poster }}" alt="{{ pipeline.alt }}" loading="lazy" decoding="async">
                 <h3 class="head-font h5">{{ pipeline.name }}</h3>
-                <p>{{ pipeline.status }}</p>
+                {% if pipeline.status %}<p>{{ pipeline.status }}</p>{% endif %}
                 <a href="{{ pipeline.code }}" target="_blank" rel="noopener noreferrer">GitHub source code<span class="visually-hidden"> for {{ pipeline.name }}</span></a>
             </article>
         </div>
