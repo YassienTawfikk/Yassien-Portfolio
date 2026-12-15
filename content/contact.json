@@ -23,6 +23,15 @@
             "url": "https://yassien-tawfik-linkhub.vercel.app"
         }
     ],
+    "mcp_connection": {
+        "title": "Connect to MCP",
+        "label": "MCP",
+        "instructions": "Add to your AI app via Streamable HTTP.",
+        "url": "https://yassientawfikk-portfolio-mcp-server.hf.space/mcp",
+        "copy_label": "Copy MCP URL",
+        "copy_success": "URL copied.",
+        "copy_fallback": "Copy the selected URL manually."
+    },
     "form_configuration": {
         "provider": "EmailJS",
         "public_key": "A03Gz-zzs0j09uVz3",
