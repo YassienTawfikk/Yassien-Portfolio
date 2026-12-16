@@ -26,10 +26,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const bscImage2 = "/images/education/cairo-university-2.webp";
     // MSc images (preloaded)
     const mscImage1 = "/images/education/ucalgary-logo.webp";
-    const mscImage2 = "/images/education/ucalgary-campus.webp";
+    const mscImage2 = secondImage?.getAttribute("src");
     if (hasMsc) {
         const preload1 = new Image(); preload1.src = mscImage1;
-        const preload2 = new Image(); preload2.src = mscImage2;
+        if (mscImage2) {
+            const preload2 = new Image();
+            preload2.src = mscImage2;
+        }
     }
 
     let currentTarget = hasMsc ? "msc" : "bsc";

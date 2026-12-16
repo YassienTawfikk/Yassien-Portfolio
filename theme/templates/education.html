@@ -16,7 +16,7 @@
                 data-preload-critical fetchpriority="high" decoding="async" alt="">
         </div>
         <div><img
-                src="{% if education.showMasters %}/images/education/ucalgary-campus.webp{% else %}{{ education.image_02 }}{% endif %}"
+                src="{{ education.image_02 }}"
                 loading="lazy" decoding="async" alt=""></div>
     </div>
     <div class="education-container">
@@ -131,6 +131,6 @@
 {% block scripts %}
 <script src="/js/components/graduation_modal.js?v=2"></script>
 {% if education.showMasters %}
-<script src="/js/pages/education.js?v=4"></script>
+<script src="/js/pages/education.js?v=6"></script>
 {% endif %}
 {% endblock %}
