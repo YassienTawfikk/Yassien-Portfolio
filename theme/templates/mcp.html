@@ -7,7 +7,6 @@
 {% endblock %}
 
 {% block content %}
-{% set connection = contact.mcp_connection %}
 <main class="mcp-page">
     <header>
         <h1 class="unified-page-title title-left underline-80px">{{ mcp.title }}</h1>
@@ -16,11 +15,11 @@
 
     <section aria-labelledby="mcp-server-label">
         <h2 class="head-font" id="mcp-server-label">{{ mcp.server_label }}</h2>
-        <code id="mcp-server-url" class="mcp-server-url" tabindex="0">{{ connection.url }}</code>
+        <code id="mcp-server-url" class="mcp-server-url" tabindex="0">{{ mcp.server_url }}</code>
         <div class="mcp-copy-actions">
             <button type="button" class="std-button std-button-secondary" data-copy-target="mcp-server-url"
-                    aria-describedby="mcp-instructions" data-copy-success="{{ connection.copy_success }}"
-                    data-copy-fallback="{{ connection.copy_fallback }}">
+                    aria-describedby="mcp-instructions" data-copy-success="{{ mcp.copy_success }}"
+                    data-copy-fallback="{{ mcp.copy_fallback }}">
                 <i class="fa-regular fa-copy" aria-hidden="true"></i>
                 {{ mcp.copy_label }}
             </button>

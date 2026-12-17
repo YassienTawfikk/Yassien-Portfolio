@@ -1,8 +1,12 @@
 {
     "title": "Portfolio MCP",
+    "nav_label": "MCP",
     "intro": "Connect your AI app to my portfolio.",
     "server_label": "Server URL",
+    "server_url": "https://yassientawfikk-portfolio-mcp-server.hf.space/mcp",
     "copy_label": "Copy URL",
+    "copy_success": "URL copied.",
+    "copy_fallback": "Copy the selected URL manually.",
     "instructions": "Add the URL as a remote MCP server in your AI app and choose Streamable HTTP.",
     "capabilities_title": "What you can do",
     "capabilities": [

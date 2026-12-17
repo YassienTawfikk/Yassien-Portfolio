@@ -2,48 +2,35 @@
    About Page Layout
    ========================================================= */
 
-/* Hero images container
-   Fixed height constraint ensures layout stability
-   Uses vw/vh units with min/max safety bounds */
 .images-holder {
     display: flex;
-    justify-content: space-between;
     width: 100%;
-    height: 40vh;
-    max-height: 500px;
-    min-height: 300px;
     margin-bottom: 30px;
-    gap: 10px;
-    overflow: hidden;
 }
 
-/* Image wrapper with smooth width transition */
 .image-box {
+    min-width: 0;
     overflow: hidden;
-    height: 100%;
-    position: relative;
-    transition: width 0.3s ease;
 }
 
-/* Width Distribution (35% | 35% | 30%) */
+/* Share the row in proportion to each photo's aspect ratio. */
 .image-box:nth-child(1) {
-    width: 35%;
+    flex: 0.75 1 0;
 }
 
 .image-box:nth-child(2) {
-    width: 35%;
-    min-width: 450px;
+    flex: 1.51515 1 0;
 }
 
 .image-box:nth-child(3) {
-    width: 30%;
+    flex: 0.56214 1 0;
 }
 
 
 .image-box img {
+    display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
     transition: transform 0.5s ease, filter 0.5s ease;
     filter: grayscale(100%);
 }
@@ -93,8 +80,7 @@
    Responsive Adjustments
    ========================================================= */
 
-/* Tablet Optimization
-   Hides 3rd image, remaining 2 split evenly */
+/* Hide the third image on tablets. */
 @media (max-width: 900px) {
     .about-title {
         margin-left: initial;
@@ -103,19 +89,10 @@
     .image-box:nth-child(3) {
         display: none;
     }
-
-    .image-box:nth-child(1),
-    .image-box:nth-child(2) {
-        min-width: 49%;
-    }
 }
 
 /* Mobile Optimization */
 @media (max-width: 768px) {
-
-    .images-holder {
-        gap: 5px;
-    }
 
     .about-content {
         flex-direction: column;
@@ -149,22 +126,13 @@
     }
 }
 
-/* Small Mobile Optimization
-   Shows only 1 image full width */
+/* Show the first image at full width on small phones. */
 @media (max-width: 450px) {
+    .image-box:nth-child(1) {
+        flex-grow: 1;
+    }
 
     .image-box:nth-child(2) {
         display: none;
-    }
-
-    .image-box:nth-child(1) {
-        width: 100%;
-    }
-}
-
-@media (max-width: 1024px) and (max-height: 480px) and (orientation: landscape) {
-    .images-holder {
-        min-height: 0;
-        height: 40svh;
     }
 }

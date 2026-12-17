@@ -7,7 +7,6 @@
 {% endblock %}
 
 {% block content %}
-{% set mcp = contact.mcp_connection %}
 <div class="contact-wrapper">
     <!-- Visual Section (Left) -->
     <div class="contact-visual-section">
@@ -39,18 +38,6 @@
                     <i class="fa-regular fa-copy"></i>
                 </button>
                 <span id="phone-copy-feedback" class="copy-feedback"></span>
-            </div>
-
-            <div class="copy-container mcp-copy-row" id="connect-mcp">
-                <span class="mcp-label" id="mcp-label">{{ mcp.label }}</span>
-                <code id="mcp-url" tabindex="0" aria-labelledby="mcp-label">{{ mcp.url }}</code>
-                <button type="button" class="copy-btn" id="copy-mcp-url" aria-label="{{ mcp.copy_label }}"
-                        aria-describedby="mcp-copy-hint" data-copy-target="mcp-url"
-                        data-copy-success="{{ mcp.copy_success }}" data-copy-fallback="{{ mcp.copy_fallback }}">
-                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
-                </button>
-                <span class="mcp-copy-hint" id="mcp-copy-hint" role="tooltip">{{ mcp.instructions }}</span>
-                <span class="copy-feedback visually-hidden" role="status"></span>
             </div>
         </div>
         

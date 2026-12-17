@@ -16,7 +16,7 @@
             <li><a href="{{ url }}" class="nav-link"{% if nav_path == url %}
                 aria-current="{{ nav_current }}"{% endif %}>{{ label }}</a></li>
             {% endfor %}
-            <li><a href="/mcp.html" class="nav-link"{% if nav_path == '/mcp.html' %} aria-current="page"{% endif %}>{{ contact.mcp_connection.label }}</a></li>
+            <li><a href="/mcp.html" class="nav-link"{% if nav_path == '/mcp.html' %} aria-current="page"{% endif %}>{{ mcp.nav_label }}</a></li>
         </ul>
     </div>
 </nav>
