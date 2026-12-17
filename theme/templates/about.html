@@ -17,7 +17,11 @@
     <span class="unified-page-title title-left underline-80percent">About Me</span>
     
     <div class="about-content">
-        <div class="body-font topic">{{ about.description }}</div>
+        <div class="body-font topic gap-3">
+            {% for paragraph in about.description.split('\n\n') %}
+            <p class="mb-0">{{ paragraph | e }}</p>
+            {% endfor %}
+        </div>
         
         <div class="topic">
             <span class="head-font">Vision</span>
